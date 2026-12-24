@@ -126,7 +126,7 @@
 
     <script>
 
-    activeLink(`{{ current|safe }}`)
+    activeLink(`{{ current|escapejs }}`)
      function activeLink(val){
          console.log(val)
 

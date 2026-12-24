@@ -1,16 +1,27 @@
-from django.http import *
-from django.shortcuts import *
+from django.contrib.auth.hashers import check_password, make_password
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import View
 
 from .forms import *
 from .models import *
 from client.models import *
 
-from django.views.decorators.csrf import csrf_exempt
-from django.utils.decorators import method_decorator
 #______________________________________________________________________________________________________________________________________________________
 
 # STORE RELATED
+
+class StoreOnly(View):
+    """Only a logged-in, accepted store gets in. `self.store` is that store."""
+
+    must_be_accepted = True
+
+    def dispatch(self, request, *args, **kwargs):
+        self.store = Store.objects.filter(id=request.session.get('store_info', {}).get('id')).first()
+        if self.store is None or (self.must_be_accepted and self.store.store_status != 'a'):
+            return HttpResponse('noSession') if request.method == 'POST' else redirect('Index')
+        return super().dispatch(request, *args, **kwargs)
+
 
 class Index(View):
     def get(self, request):
@@ -20,46 +31,36 @@ class Index(View):
         if 'store_info' in request.session:
             product = Product.objects.filter(Store_id=request.session['store_info']['id'], product_status='a')
             orderDetails = OrderDetails.objects.filter(Store_id=request.session['store_info']['id'], order_delivery_status='d')
-            print(orderDetails)
         return render(request, 'store/index.html', {'title': 'Index | Grocery Delivery Store ', 'store_form': store_form, 'product': product, 'orderDetails': orderDetails})
 
 
 class StoreSignup(View):
     def post(self, request):
-        StoreInfo = StoreForm(request.POST, request.FILES)
-
-        if StoreInfo.is_valid():
-            StoreInfo.save()
-            return HttpResponse('success')
-
-        else:
+        form = StoreForm(request.POST, request.FILES)
+        if not form.is_valid() or Store.objects.filter(store_email__iexact=form.cleaned_data['store_email']).exists():
             return HttpResponse('fail')
+        store = form.save(commit=False)
+        store.store_password = make_password(form.cleaned_data['store_password'])
+        store.save()
+        return HttpResponse('success')
 
 
 class StoreLogin(View):
     def post(self, request):
-        StoreEmail = request.POST['store_email']
-        StorePassword = request.POST['store_password']
-        StoreExists = Store.objects.filter(store_email=StoreEmail, store_password=StorePassword)
-
-        if len(StoreExists) == 0:
+        store = Store.objects.filter(store_email__iexact=request.POST.get('store_email', '').strip()).first()
+        if store is None or not check_password(request.POST.get('store_password', ''), store.store_password):
             return HttpResponse('fail')
-
-        else:
-            StoreInfo = {
-                'id': StoreExists[0].id,
-                'name': StoreExists[0].store_name,
-                'email': StoreExists[0].store_email,
-                'status': StoreExists[0].store_status,
-                'rating': StoreExists[0].store_rating,
-            }
-            request.session['store_info'] = StoreInfo
-            return HttpResponse('success')
+        request.session.cycle_key()
+        request.session['store_info'] = {
+            'id': store.id, 'name': store.store_name, 'email': store.store_email,
+            'status': store.store_status, 'rating': store.store_rating,
+        }
+        return HttpResponse('success')
 
 
 class StoreLogout(View):
     def get(self, request):
-        del request.session['store_info']
+        request.session.pop('store_info', None)
         return redirect('Index')
 
 #______________________________________________________________________________________________________________________________________________________
@@ -76,61 +77,56 @@ class ManageProducts(View):
             return redirect('Index')
 
 
-class ViewStoreProduct(View):
+class ViewStoreProduct(StoreOnly):
     def get(self, request):
-        storeProducts = Product.objects.filter(Store_id=request.session['store_info']['id'])
-        # return JsonResponse(list(storeProducts.values()), safe=False)
-        return JsonResponse(list(storeProducts.values()), safe=False)
+        return JsonResponse(list(Product.objects.filter(Store=self.store).values()), safe=False)
 
 
-class DeleteProduct(View):
-    def get(self, request, *args, **kwargs):
-        productId = kwargs['id']
-        product = Product.objects.get(id=productId)
-        product.delete()
+class DeleteProduct(StoreOnly):
+    def post(self, request, id):
+        get_object_or_404(Product, id=id, Store=self.store).delete()
         return HttpResponse('success')
 
 
-class AddProduct(View):
+def set_price(product):
+    """Work out the selling price. Return False when the numbers make no sense."""
+    price, offer = int(product.product_price), int(product.product_offer)
+    product.product_new_price = str(round(price * (100 - offer) / 100, 2))
+    return price > 0 and 0 <= offer < 100
+
+
+class AddProduct(StoreOnly):
     def post(self, request):
-        addProductForm = ProductForm(request.POST, request.FILES)
-        if addProductForm.is_valid():
-            # Cleaned data returns object that contains form values
-            mrp = int(addProductForm.cleaned_data['product_price'])
-            offer = int(addProductForm.cleaned_data['product_offer'])
-
-            # to add additional fileds like Store and New Price
-            obj = addProductForm.save(commit=False)
-            obj.Store_id = int(request.session['store_info']['id'])
-            obj.product_new_price = mrp - (offer*mrp/100)
-            obj.save()
-
-            return HttpResponse('success')
-
-        else:
+        form = ProductForm(request.POST, request.FILES)
+        if not form.is_valid():
             return HttpResponse('failure')
-
-
-class updateProduct(View):
-    def post(self, request):
-        product_id = request.POST['id']
-        updateObj = Product.objects.get(id=product_id)
-        mrp = int(request.POST['product_price'])
-        offer = int(request.POST['product_offer'])
-
-        updateObj.product_name = request.POST['product_name']
-        updateObj.product_description = request.POST['product_description']
-        updateObj.Category_id = request.POST['Category']
-        updateObj.product_price = mrp
-        updateObj.product_offer = offer
-        updateObj.product_new_price = mrp - (offer*mrp/100)
-        if 'product_image' in request.FILES:
-            updateObj.product_image = request.FILES['product_image']
-
-        updateObj.save()
+        product = form.save(commit=False)
+        product.Store = self.store
+        if not set_price(product):
+            return HttpResponse('failure')
+        product.save()
         return HttpResponse('success')
 
-#______________________________________________________________________________________________________________________________________________________
+
+class updateProduct(StoreOnly):
+    def post(self, request):
+        product = get_object_or_404(Product, id=request.POST['id'], Store=self.store)
+        product.product_name = request.POST['product_name']
+        product.product_description = request.POST['product_description']
+        product.Category = get_object_or_404(Category, pk=request.POST['Category'])
+        try:
+            product.product_price = int(request.POST['product_price'])
+            product.product_offer = int(request.POST['product_offer'])
+            product.product_stock = max(0, int(request.POST['product_stock']))
+        except ValueError:
+            return HttpResponse('failure')
+        if not set_price(product):
+            return HttpResponse('failure')
+        if request.FILES.get('product_image'):
+            product.product_image = request.FILES['product_image']
+        product.save()
+        return HttpResponse('success')
+
 
 class ManageOrders(View):
     def get(self, request):
@@ -142,20 +138,17 @@ class ManageOrders(View):
         else:
             return redirect('Index')
 
-@method_decorator(csrf_exempt, name='dispatch')
-class deliverProduct(View):
+class deliverProduct(StoreOnly):
     def post(self, request):
-        val = request.POST['order_delivery_status']
-        id = request.POST['order_id']
-        OrderDetailObj = OrderDetails.objects.get(id=id)
-        OrderDetailObj.order_delivery_status = val
-        OrderDetailObj.save()
+        item = get_object_or_404(OrderDetails, id=request.POST['order_id'], Store=self.store)
+        if request.POST['order_delivery_status'] not in dict(OrderDetails.orderstatus):
+            return HttpResponse('fail')
+        item.order_delivery_status = request.POST['order_delivery_status']
+        item.save(update_fields=['order_delivery_status'])
+        # The whole order is delivered when every item is
+        waiting = OrderDetails.objects.filter(Order=item.Order, order_delivery_status='p').exists()
+        Order.objects.filter(id=item.Order_id).update(order_status='p' if waiting else 'd')
         return HttpResponse('success')
-
-
-
-#______________________________________________________________________________________________________________________________________________________
-
 
 
 class ManageReviews(View):
@@ -169,7 +162,9 @@ class ManageReviews(View):
 #______________________________________________________________________________________________________________________________________________________
 
 
-class ManageStoreProfile(View):
+class ManageStoreProfile(StoreOnly):
+    must_be_accepted = False
+
     def get(self, request):
         if 'store_info' in request.session:
             storeInfo = Store.objects.get(id=request.session['store_info']['id'])
@@ -177,7 +172,9 @@ class ManageStoreProfile(View):
         else:
             return redirect('Index')
 
-class UpdateStoreProfile(View):
+class UpdateStoreProfile(StoreOnly):
+    must_be_accepted = False
+
     def post(self, request):
         storeInfo = Store.objects.get(id=request.session['store_info']['id'])
 
@@ -190,27 +187,19 @@ class UpdateStoreProfile(View):
         return HttpResponse('success')
 
 
-class UpdateStorePassword(View):
+class UpdateStorePassword(StoreOnly):
+    must_be_accepted = False
+
     def post(self, request):
-        storeInfo = Store.objects.get(id=request.session['store_info']['id'])
-
-        org_password = storeInfo.store_password
-        old_password = request.POST['old_password']
-        new_password = request.POST['new_password']
-        confirm_password = request.POST['confirm_password']
-
-        if new_password == confirm_password:
-            if old_password == org_password:
-                if old_password != new_password:
-                    storeInfo.store_password = new_password
-                    storeInfo.save()
-                    return HttpResponse('success')
-                else:
-                    return HttpResponse('same')
-            else:
-                return HttpResponse('wrong')
-        else:
+        old, new = request.POST['old_password'], request.POST['new_password']
+        if new != request.POST['confirm_password']:
             return HttpResponse('notSame')
-
+        if not check_password(old, self.store.store_password):
+            return HttpResponse('wrong')
+        if old == new:
+            return HttpResponse('same')
+        self.store.store_password = make_password(new)
+        self.store.save(update_fields=['store_password'])
+        return HttpResponse('success')
 
 

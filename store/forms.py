@@ -32,7 +32,7 @@ class ProductForm(forms.ModelForm):
     class Meta:
 
         model = Product
-        fields = ['product_name', 'product_description', 'Category', 'product_image', 'product_price', 'product_offer']
+        fields = ['product_name', 'product_description', 'Category', 'product_image', 'product_price', 'product_offer', 'product_stock']
 
         widgets = {
             'product_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Eg: Parle G Biscuits', 'data-rule-required': 'true'}),
@@ -41,6 +41,7 @@ class ProductForm(forms.ModelForm):
             # 'Store': forms.Select(attrs={'class': 'form-control', 'data-rule-required': 'true'}),
             'product_image': forms.FileInput(attrs={'class': 'form-control', 'data-rule-required': 'true'}),
             'product_price': forms.NumberInput(attrs={'class': 'form-control', 'type':'number', 'placeholder': 'Eg: 500', 'data-rule-required': 'true'}),
+            'product_stock': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'data-rule-required': 'true'}),
             'product_offer': forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Eg: 20%', 'data-rule-required': 'true', 'type':'number'}),
         }
 
@@ -51,4 +52,5 @@ class ProductForm(forms.ModelForm):
             'product_image': 'Enter Product Image ',
             'product_price': "Enter Product MRP ",
             'product_offer': "Enter Product Discount ",
+            'product_stock': "How many are in stock ",
         }

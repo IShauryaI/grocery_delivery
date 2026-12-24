@@ -422,10 +422,8 @@
     <script>
 
     function showOrderDetails(orderId, date, cost){
-        console.log(orderId)
         fetch(`/showOrderDetails/${orderId}`).then(res => res.json()).then(data => {
-            console.log(data)
-            showOrderDetailsModel(data, date, cost)
+            showOrderDetailsModel(data.map(safeRow), date, cost)
         })
     }
 

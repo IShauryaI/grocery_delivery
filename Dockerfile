@@ -1,51 +1,12 @@
-# Use Python 3.9 slim image
-FROM python:3.9-slim
-
-# Set environment variables
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
-ENV DEBIAN_FRONTEND noninteractive
-
-# Set work directory
-WORKDIR /app
-
-# Install system dependencies
+FROM python:3.12-slim
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        gcc \
-        default-libmysqlclient-dev \
-        pkg-config \
-        build-essential \
-        curl \
+    && apt-get install -y --no-install-recommends gcc default-libmysqlclient-dev pkg-config \
     && rm -rf /var/lib/apt/lists/*
-
-# Upgrade pip
-RUN pip install --upgrade pip
-
-# Install Python dependencies
-COPY requirements.txt /app/
+WORKDIR /app
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy project
-COPY . /app/
-
-# Create directories for static and media files
-RUN mkdir -p /app/static /app/media
-
-# Create a non-root user
-RUN adduser --disabled-password --gecos '' appuser \
-    && chown -R appuser:appuser /app
-USER appuser
-
-# Collect static files
-RUN python manage.py collectstatic --noinput || true
-
-# Expose port
+RUN useradd --create-home app
+COPY --chown=app . .
+USER app
 EXPOSE 8000
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8000/ || exit 1
-
-# Default command
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn --bind 0.0.0.0:8000 --workers 2 grocery_delivery.wsgi"]
