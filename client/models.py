@@ -5,7 +5,7 @@ class Client(models.Model):
     client_name = models.CharField(max_length=100)
     client_mobile = models.CharField(max_length=20)
     client_email = models.EmailField()
-    client_password = models.CharField(max_length=50)
+    client_password = models.CharField(max_length=128)  # Always a hash
     client_otp = models.CharField(max_length=10, null=True)
     client_address = models.TextField()
     City = models.ForeignKey(to=City, on_delete=models.CASCADE)
@@ -27,7 +27,7 @@ class Cart(models.Model):
     cart_total_price = models.CharField(max_length=50)
 
     def __str__(self):
-        return self.Product
+        return str(self.Product)
 
     class Meta:
         db_table = 'cart'
@@ -53,7 +53,7 @@ class Order(models.Model):
     order_status = models.CharField(max_length=1, choices=orderstatus, default='p')
 
     def __str__(self):
-        return self.total_price
+        return f'Order {self.pk}'
 
     class Meta:
         db_table = 'order'

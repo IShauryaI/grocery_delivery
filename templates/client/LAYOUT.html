@@ -25,6 +25,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
 
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="{% static 'assets/js/shop.js' %}"></script>
     <script src="{% static 'assets/js/payment.js' %}"></script>
 
 
@@ -427,38 +429,31 @@
         });
 
         function addToCart(id) {
-            {#window.location.href= `/AddToCart/${id}`#}
-            fetch(`/AddToCart/${id}`).then(response => response.text()).then(data => {
-                console.log(data)
-                if (data === 'noSession') {
+            send(`/AddToCart/${id}`).then(response => response.text()).then(answer => {
+                if (answer === 'noSession') {
                     window.location.href = '/ClientLoginSignup'
-                } else if (data === 'success') {
+                } else if (answer === 'success') {
                     getCartEntries()
-                    swal({
-                        title: "Item added to cart",
-                        text: "You can confirm your order by checking out",
-                        icon: "success",
-                    });
+                    swal({title: "Item added to cart", text: "You can confirm your order by checking out", icon: "success"});
+                } else {
+                    swal({title: "Not added", text: answer, icon: "warning"});
                 }
             })
         }
 
         function getCartEntries() {
-            fetch('/sendCartData').then(response => response.json()).then(data => {
-                console.log(data)
-                CreateCartTable(data)
-            })
+            fetch('/sendCartData').then(response => response.json()).then(CreateCartTable)
         }
 
-        function CreateCartTable(datas) {
+        function CreateCartTable(cart) {
+            if (!document.getElementById('cartItemsContainer')) return
+            const datas = cart.items.map(safeRow)
             var s = ""
             document.getElementById('cartItemsContainer').innerHTML = s;
-            var total = 0
             if(datas.length === 0){
             s = `<h6 class="text-muted px-3 py-4">No product added to cart</h6>`
             }else{
                 datas.forEach(data => {
-                total += parseFloat(data.cart_total_price)
                 s += `<div class="py-2">
                           <div class="cart-box-item d-flex align-items-center py-2 px-3">
                               <div class="success-dot"></div>
@@ -483,39 +478,27 @@
             })
             }
 
-            console.log(total)
             document.getElementById('cartItemsContainer').innerHTML = s;
-            document.getElementById('total_cost').innerHTML = total;
-            let ch = total*0.05<40?Math.round(total*0.05,2):40;
-            document.getElementById('charges').innerHTML = ch;
-            document.getElementById('payable_amt').innerHTML = total + ch;
-            showCheckoutDiv()
-        }
-
-        function showCheckoutDiv() {
-            let payAmt = document.getElementById('payable_amt').innerText
-            if(payAmt > 0){
-              document.getElementById('checkoutBtnDiv').innerHTML = `<button class="form-control btn btn-success rounded py-3 px-4"
-                                                    type="button" onclick="executePayment()">CHECKOUT
-                                            </button>`
+            for (const [id, value] of [['total_cost', cart.subtotal], ['charges', cart.delivery], ['payable_amt', cart.total]]) {
+                const place = document.getElementById(id)
+                if (place) place.innerText = value
+            }
+            const button = document.getElementById('checkoutBtnDiv')
+            if (button) {
+                button.innerHTML = datas.length ? `<button class="form-control btn btn-success rounded py-3 px-4"
+                                                    type="button" onclick="executePayment()">CHECKOUT</button>` : ''
             }
         }
 
-        function increaseCartQuantity(id) {
-            console.log(id)
-            fetch(`/IncreaseCartQuantity/${id}`).then(response => response.text()).then(data => {
+        function changeQuantity(url) {
+            send(url).then(response => response.text()).then(answer => {
+                if (answer !== 'success') swal({title: "Not changed", text: answer, icon: "warning"})
                 getCartEntries()
-                console.log(data)
             })
         }
 
-        function decreaseCartQuantity(id) {
-             console.log(id)
-            fetch(`/DecreaseCartQuantity/${id}`).then(response => response.text()).then(data => {
-                getCartEntries()
-                console.log(data)
-            })
-        }
+        const increaseCartQuantity = (id) => changeQuantity(`/IncreaseCartQuantity/${id}`)
+        const decreaseCartQuantity = (id) => changeQuantity(`/DecreaseCartQuantity/${id}`)
     </script>
 
 
@@ -526,10 +509,6 @@
 
 <script src="{% static 'assets/js/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js' %}"
         data-cf-settings="d6392462493b5770a68abc6b-|49" defer=""></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vaafb692b2aea4879b33c060e79fe94621666317369993"
-        integrity="sha512-0ahDYl866UMhKuYcW078ScMalXqtFJggm7TmlUtp0UlD4eQk0Ixfnm5ykXKvGJNFjLMoortdseTfsRT8oCfgGA=="
-        data-cf-beacon='{"rayId":"795a1647997c3384","version":"2022.11.3","r":1,"token":"dd471ab1978346bbb991feaa79e6ce5c","si":100}'
-        crossorigin="anonymous"></script>
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 </body>
 

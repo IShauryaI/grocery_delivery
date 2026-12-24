@@ -18,10 +18,11 @@
 
                     </div>
                     <div class="d-grid my-3">
-                        <button type="button" onclick="addToCart({{ productInfo.id }})"
+                        <button type="button" {% if not productInfo.product_stock %}disabled{% endif %} onclick="addToCart({{ productInfo.id }})"
                                 class="btn btn-warning text-center text-uppercase py-3 px-4">
                             Add to Cart
                         </button>
+                            {% if not productInfo.product_stock %}<span class="small text-danger">Out of stock</span>{% elif productInfo.product_stock <= 5 %}<span class="small text-danger">Only {{ productInfo.product_stock }} left</span>{% endif %}
                     </div>
                 </div>
             </div>

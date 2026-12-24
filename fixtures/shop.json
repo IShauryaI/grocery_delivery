@@ -1,0 +1,543 @@
+[
+ {
+  "model": "store.category",
+  "pk": "Bread & Bakery",
+  "fields": {
+   "category_description": "Bread, tortillas, pies, muffins, bagels, cookies, etc.",
+   "category_image": "images/category-images/1_BZnApt7.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Condiments & Spices",
+  "fields": {
+   "category_description": "Black pepper, oregano, cinnamon, sugar, olive oil, ketchup, mayonnaise, etc.",
+   "category_image": "images/category-images/2_G3vDD0i.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Dairy",
+  "fields": {
+   "category_description": "Butter, cheese, eggs, milk, yogurt, etc.",
+   "category_image": "images/category-images/3_v98Eqas.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Fresh Fruits and Vegetables",
+  "fields": {
+   "category_description": "Fresh Fruits and Vegetables",
+   "category_image": "images/category-images/4_vaJyt3Z.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Frozens & Sweets",
+  "fields": {
+   "category_description": "Frozens & Sweets",
+   "category_image": "images/category-images/5_LwM5aoe.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Grains and Pulses",
+  "fields": {
+   "category_description": "Grains and Pulses",
+   "category_image": "images/category-images/6_JTHyEu6.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Household & Cleaning Supplies",
+  "fields": {
+   "category_description": "Laundry detergent, dish soap, dishwashing liquid, paper towels, tissues, trash bags, aluminum foil, zip bags, etc.",
+   "category_image": "images/category-images/7_CAP17Cp.png"
+  }
+ },
+ {
+  "model": "store.category",
+  "pk": "Ready to eat Snacks",
+  "fields": {
+   "category_description": "Ready to eat Snacks",
+   "category_image": "images/category-images/8_BbLjZvz.png"
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 1,
+  "fields": {
+   "city_name": "Amritsar",
+   "city_state": "Punjab"
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 2,
+  "fields": {
+   "city_name": "Jalandhar",
+   "city_state": "Punjab"
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 3,
+  "fields": {
+   "city_name": "Ludhiana",
+   "city_state": "Punjab"
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 4,
+  "fields": {
+   "city_name": "Delhi",
+   "city_state": "U.T."
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 5,
+  "fields": {
+   "city_name": "Chandigarh",
+   "city_state": "U.T."
+  }
+ },
+ {
+  "model": "store.city",
+  "pk": 6,
+  "fields": {
+   "city_name": "Patiala",
+   "city_state": "Punjab"
+  }
+ },
+ {
+  "model": "store.store",
+  "pk": 1,
+  "fields": {
+   "store_name": "D Mart",
+   "store_email": "store1@example.com",
+   "store_mobile": "0000000000",
+   "store_password": "!",
+   "store_image": "images/store-images/dmart-2_KesRgbQ.png",
+   "store_address": "Demo address",
+   "store_status": "a",
+   "store_rating": -1.0,
+   "City": 1
+  }
+ },
+ {
+  "model": "store.store",
+  "pk": 2,
+  "fields": {
+   "store_name": "Raashan Paani Store",
+   "store_email": "store2@example.com",
+   "store_mobile": "0000000000",
+   "store_password": "!",
+   "store_image": "images/store-images/sd.png",
+   "store_address": "Demo address",
+   "store_status": "a",
+   "store_rating": -1.0,
+   "City": 1
+  }
+ },
+ {
+  "model": "store.store",
+  "pk": 3,
+  "fields": {
+   "store_name": "Reliance Fresh",
+   "store_email": "store3@example.com",
+   "store_mobile": "0000000000",
+   "store_password": "!",
+   "store_image": "images/store-images/rel.png",
+   "store_address": "Demo address",
+   "store_status": "a",
+   "store_rating": -1.0,
+   "City": 1
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 4,
+  "fields": {
+   "product_name": "Britannia Jim Jam Biscuits",
+   "product_description": "Indulge in the delightful taste of Britannia Jim Jam Biscuits, a beloved treat for all ages. These biscuits feature a unique sandwich-style design, with a delicious jam filling sandwiched between two crisp biscuits. Perfect for dunking in milk or tea, Britannia Jim Jam Biscuits offer a sweet and satisfying snack experience. Made with quality ingredients, these biscuits are sure to add a touch of joy to your day. Treat yourself to the deliciousness of Britannia Jim Jam Biscuits today.",
+   "product_image": "images/product-images/jimjam_MxQqR23.png",
+   "product_price": "40",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "38.0",
+   "product_stock": 12,
+   "Store": 1,
+   "Category": "Bread & Bakery"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 5,
+  "fields": {
+   "product_name": "Good Day Cookies",
+   "product_description": "Treat yourself to the delightful taste of Good Day Cookies, a perfect snack for any time of day. Made with the finest ingredients and baked to perfection, these cookies offer a crunchy texture and a rich, buttery flavor that melts in your mouth. Whether enjoyed with a cup of tea or coffee, or as a sweet treat on its own, Good Day Cookies are sure to brighten your day. Indulge in the goodness of Good Day Cookies and experience a moment of joy with every bite.",
+   "product_image": "images/product-images/biscuit_N5p6WUA.png",
+   "product_price": "32",
+   "product_offer": "10",
+   "product_status": "a",
+   "product_new_price": "28.8",
+   "product_stock": 3,
+   "Store": 1,
+   "Category": "Bread & Bakery"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 6,
+  "fields": {
+   "product_name": "Amul Milk",
+   "product_description": "Experience the pure goodness of Amul Milk, sourced from the finest dairy farms and processed with care to preserve its freshness and nutrition. Packed with essential nutrients like calcium and protein, Amul Milk is a wholesome choice for your daily diet. Whether enjoyed on its own, added to your cereal, or used in cooking and baking, Amul Milk delivers a rich and creamy taste that’s sure to please. Trust Amul for the goodness of milk in every sip.",
+   "product_image": "images/product-images/milk_ogdQ7ab.png",
+   "product_price": "65",
+   "product_offer": "11",
+   "product_status": "a",
+   "product_new_price": "57.85",
+   "product_stock": 0,
+   "Store": 1,
+   "Category": "Dairy"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+   "product_name": "Parle G Biscuits",
+   "product_description": "Enjoy the classic taste of Parle G Biscuits, a beloved snack that has been a favorite for generations. Made with the goodness of wheat and fortified with vitamins and minerals, these biscuits are a nutritious choice for any time of day. Whether dunked in tea or enjoyed on their own, Parle G Biscuits offer a crunchy texture and a hint of sweetness that delights the taste buds. Bring home the nostalgia and goodness of Parle G Biscuits today.",
+   "product_image": "images/product-images/parleg_7izP5BA.png",
+   "product_price": "30",
+   "product_offer": "15",
+   "product_status": "a",
+   "product_new_price": "25.5",
+   "product_stock": 25,
+   "Store": 1,
+   "Category": "Bread & Bakery"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+   "product_name": "Amul Butter 500g",
+   "product_description": "Indulge in the rich and creamy goodness of Amul Butter, made from the finest quality cream for a smooth and delicious taste. Perfect for spreading on toast, baking, or adding a rich flavor to your favorite recipes, Amul Butter is a kitchen essential. Trusted for generations, this iconic butter brings a delightful taste and wholesome goodness to every meal. Choose Amul Butter for unmatched quality and flavor.",
+   "product_image": "images/product-images/amul-butter_aEkrvkR.png",
+   "product_price": "300",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "285.0",
+   "product_stock": 8,
+   "Store": 1,
+   "Category": "Dairy"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+   "product_name": "Amul Butter 100g",
+   "product_description": "Indulge in the rich and creamy goodness of Amul Butter, made from the finest quality cream for a smooth and delicious taste. Perfect for spreading on toast, baking, or adding a rich flavor to your favorite recipes, Amul Butter is a kitchen essential. Trusted for generations, this iconic butter brings a delightful taste and wholesome goodness to every meal. Choose Amul Butter for unmatched quality and flavor.",
+   "product_image": "images/product-images/amul-butter-100_rxDQrFN.png",
+   "product_price": "60",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "57.0",
+   "product_stock": 12,
+   "Store": 1,
+   "Category": "Dairy"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+   "product_name": "Amul Masti Dahi",
+   "product_description": "Enjoy the creamy and delicious taste of Amul Masti Dahi, made from the freshest milk to ensure premium quality and rich flavor. This smooth and thick yogurt is perfect for a refreshing snack, a base for smoothies, or as a side with your meals. Packed with essential nutrients and probiotics, Amul Masti Dahi supports digestive health while adding a delightful tang to your dishes.",
+   "product_image": "images/product-images/dahi_XMbSBWy.png",
+   "product_price": "40",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "38.0",
+   "product_stock": 3,
+   "Store": 1,
+   "Category": "Dairy"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 12,
+  "fields": {
+   "product_name": "MDH Lal Mirch Powder",
+   "product_description": "Add a fiery kick to your dishes with MDH Lal Mirch Powder. Made from the finest quality red chilies, this vibrant and potent spice delivers the perfect level of heat and flavor to your culinary creations. Ideal for curries, marinades, and spice blends, MDH Lal Mirch Powder ensures a consistent and authentic taste in every bite. Trust in the quality and tradition of MDH to bring the bold and lively flavors of Indian cuisine to your kitchen.",
+   "product_image": "images/product-images/lalMirch.png",
+   "product_price": "140",
+   "product_offer": "20",
+   "product_status": "a",
+   "product_new_price": "112.0",
+   "product_stock": 0,
+   "Store": 2,
+   "Category": "Condiments & Spices"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 13,
+  "fields": {
+   "product_name": "MDH Garam Masala",
+   "product_description": "Elevate your cooking with the rich and aromatic blend of MDH Garam Masala. This authentic spice mix combines the finest quality spices, expertly blended to bring out the best flavors in your dishes. Perfect for curries, gravies, and marinades, MDH Garam Masala adds a warm, complex flavor that enhances the taste of any meal. Trust in the tradition and quality of MDH for a truly authentic Indian culinary experience.",
+   "product_image": "images/product-images/garammasala.png",
+   "product_price": "170",
+   "product_offer": "15",
+   "product_status": "a",
+   "product_new_price": "144.5",
+   "product_stock": 25,
+   "Store": 2,
+   "Category": "Condiments & Spices"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 14,
+  "fields": {
+   "product_name": "Aashirvaad whole wheat atta",
+   "product_description": "Experience the wholesome goodness of Aashirvaad Whole Wheat Atta, made from the finest quality grains sourced from the best fields. Expertly milled to retain the natural nutrients and fiber, this atta ensures soft, fluffy rotis and chapatis every time. Rich in essential vitamins and minerals, Aashirvaad Whole Wheat Atta is your perfect choice for healthy and delicious homemade bread. Trust in the purity and quality of Aashirvaad for all your baking needs.",
+   "product_image": "images/product-images/aashirwaad.png",
+   "product_price": "270",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "256.5",
+   "product_stock": 8,
+   "Store": 2,
+   "Category": "Grains and Pulses"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 15,
+  "fields": {
+   "product_name": "Kidney Beans 1 KG",
+   "product_description": "Hearty and nutritious, our kidney beans are a versatile ingredient perfect for a variety of dishes. With their rich, meaty texture and slightly sweet flavor, they are ideal for making chili, soups, salads, and stews. Packed with protein, fiber, and essential nutrients, our kidney beans are sourced from trusted farms to ensure top quality and freshness. Add these premium kidney beans to your pantry for a healthy and delicious addition to your meals.",
+   "product_image": "images/product-images/wdw.png",
+   "product_price": "300",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "285.0",
+   "product_stock": 12,
+   "Store": 2,
+   "Category": "Grains and Pulses"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 16,
+  "fields": {
+   "product_name": "Kabuli Chana (Chickpeas)",
+   "product_description": "Nutritious and versatile, our Kabuli Chana, also known as chickpeas, is a pantry staple for healthy and delicious meals. These large, cream-colored legumes are perfect for making hummus, adding to salads, or cooking into hearty curries and stews. Rich in protein, fiber, and essential vitamins, our Kabuli Chana is sourced from trusted farms to ensure the highest quality and freshness. Elevate your culinary creations with the wholesome goodness of our premium chickpeas.",
+   "product_image": "images/product-images/kabulu.png",
+   "product_price": "230",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "218.5",
+   "product_stock": 3,
+   "Store": 2,
+   "Category": "Grains and Pulses"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 17,
+  "fields": {
+   "product_name": "Broccoli 500g",
+   "product_description": "Rich in nutrients and flavor, our broccoli is harvested at its peak to ensure a tender texture and vibrant green color. Perfect for steaming, roasting, or adding to your favorite dishes, each floret offers a delightful crunch and subtle sweetness. Sourced from trusted farms, our broccoli is a versatile and healthy addition to any meal, packed with vitamins and minerals to support your well-being.",
+   "product_image": "images/product-images/broc.jpg",
+   "product_price": "300",
+   "product_offer": "10",
+   "product_status": "a",
+   "product_new_price": "270.0",
+   "product_stock": 0,
+   "Store": 3,
+   "Category": "Fresh Fruits and Vegetables"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 18,
+  "fields": {
+   "product_name": "Lettuce 500g",
+   "product_description": "Crisp and refreshing, our lettuce is picked at the height of freshness to ensure a vibrant crunch and mild flavor. Ideal for salads, sandwiches, and wraps, each leafy head is carefully selected from trusted farms to provide you with the best quality. Enjoy the versatility and health benefits of our premium lettuce, perfect for adding a fresh touch to any meal.",
+   "product_image": "images/product-images/cbhke.png",
+   "product_price": "170",
+   "product_offer": "10",
+   "product_status": "a",
+   "product_new_price": "153.0",
+   "product_stock": 25,
+   "Store": 3,
+   "Category": "Fresh Fruits and Vegetables"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 19,
+  "fields": {
+   "product_name": "Baby corn 100g",
+   "product_description": "Delicate and tender, our baby corn is a gourmet delight that adds a touch of elegance to any dish. Perfect for stir-fries, salads, and appetizers, these young, miniature ears of corn offer a subtle sweetness and satisfying crunch. Carefully selected for their quality and freshness, our baby corn is a versatile and nutritious addition to your culinary creations.",
+   "product_image": "images/product-images/chebk.png",
+   "product_price": "120",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "114.0",
+   "product_stock": 8,
+   "Store": 3,
+   "Category": "Fresh Fruits and Vegetables"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 20,
+  "fields": {
+   "product_name": "Corn 250g",
+   "product_description": "Fresh and sweet, our corn is harvested at peak ripeness to ensure maximum flavour and juiciness. Perfect for grilling, boiling, or adding to your favourite recipes, each ear of corn is a versatile and nutritious addition to your meals. Enjoy the natural sweetness and crisp texture of our premium corn, sourced from trusted farms.",
+   "product_image": "images/product-images/cebhj.png",
+   "product_price": "70",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "66.5",
+   "product_stock": 12,
+   "Store": 3,
+   "Category": "Fresh Fruits and Vegetables"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 21,
+  "fields": {
+   "product_name": "Avocado 1Kg",
+   "product_description": "Introducing the Australian Avocado, a premium delight cherished for its rich taste and versatile uses. With a smooth texture and vibrant green hue, it's a culinary gem.\r\nPacked with nutrients, it supports a healthy lifestyle. Enjoy it in salads, or as a savory dip like Guacamole.",
+   "product_image": "images/product-images/JCEB.png",
+   "product_price": "750",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "712.5",
+   "product_stock": 3,
+   "Store": 3,
+   "Category": "Fresh Fruits and Vegetables"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 22,
+  "fields": {
+   "product_name": "Samyang Cheese ramen",
+   "product_description": "cheesy filled ramen noodles",
+   "product_image": "images/product-images/1P1260762-234018014.JPG",
+   "product_price": "267",
+   "product_offer": "23",
+   "product_status": "a",
+   "product_new_price": "205.59",
+   "product_stock": 0,
+   "Store": 1,
+   "Category": "Ready to eat Snacks"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 23,
+  "fields": {
+   "product_name": "Kwality Wall’s Hazelnut Chocolate Ice Cream",
+   "product_description": "Indulge in the rich and decadent taste of Kwality Wall’s Hazelnut Chocolate Ice Cream. This creamy delight combines the smoothness of premium chocolate with the nutty goodness of hazelnuts, creating a perfect harmony of flavors. Each scoop offers a luscious and satisfying experience, making it an ideal treat for any occasion. Enjoy the irresistible taste and quality of Kwality Wall’s Hazelnut Chocolate Ice Cream and elevate your dessert moments.",
+   "product_image": "images/product-images/61tWgzjNrOL._SL1100_-252980437.jpg",
+   "product_price": "319",
+   "product_offer": "19",
+   "product_status": "a",
+   "product_new_price": "258.39",
+   "product_stock": 25,
+   "Store": 1,
+   "Category": "Frozens & Sweets"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 24,
+  "fields": {
+   "product_name": "Kwality Wall’s Gulab Jamun Ice Cream",
+   "product_description": "Experience the exquisite fusion of traditional and modern flavors with Kwality Wall’s Gulab Jamun Ice Cream. This unique treat blends the rich, sweet taste of classic gulab jamun with the creamy texture of premium ice cream, creating a delightful dessert that tantalizes your taste buds. Perfect for enjoying after a meal or as a special indulgence, Kwality Wall’s Gulab Jamun Ice Cream brings the best of both worlds to your dessert experience. Savor the authentic taste and quality of Kwality Wall’s in every scoop.",
+   "product_image": "images/product-images/pro_496534-2712834371.jpg",
+   "product_price": "250",
+   "product_offer": "20",
+   "product_status": "a",
+   "product_new_price": "200.0",
+   "product_stock": 8,
+   "Store": 2,
+   "Category": "Frozens & Sweets"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 25,
+  "fields": {
+   "product_name": "Kwality Wall’s Alphonso Mango Ice Cream",
+   "product_description": "Delight in the tropical flavors of Kwality Wall’s So Alphonso Mango Ice Cream. Made with the king of mangoes, Alphonso, this creamy treat captures the essence of the luscious, juicy fruit in every bite. Perfectly balanced for a refreshing and indulgent experience, this ice cream offers a burst of real mango flavor that transports you to a sunny paradise. Enjoy the pure, authentic taste of Kwality Wall’s So Alphonso Mango Ice Cream and make every moment a little sweeter.",
+   "product_image": "images/product-images/1645112835870_variant_5ec7cbe24296ed0bb606d75f_1-2572444006.jpg",
+   "product_price": "279",
+   "product_offer": "15",
+   "product_status": "a",
+   "product_new_price": "237.15",
+   "product_stock": 12,
+   "Store": 3,
+   "Category": "Frozens & Sweets"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 26,
+  "fields": {
+   "product_name": "Vim Lemon Dishwash Gel",
+   "product_description": "Keep your dishes sparkling clean with Vim Lemon Dishwash Gel. Infused with the natural cleaning power of lemon, this gel effectively cuts through tough grease and grime, leaving your utensils spotless and fresh. Its powerful formula is gentle on your hands while providing a superior cleaning experience. Trusted by millions, Vim Lemon Dishwash Gel ensures your kitchenware shines with a refreshing lemon fragrance. Make dishwashing easy and efficient with Vim.",
+   "product_image": "images/product-images/61-4eJ-pn0L._SL1000_-1370206554.jpg",
+   "product_price": "199",
+   "product_offer": "10",
+   "product_status": "a",
+   "product_new_price": "179.1",
+   "product_stock": 3,
+   "Store": 2,
+   "Category": "Household & Cleaning Supplies"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 27,
+  "fields": {
+   "product_name": "Surf Excel Matic Liquid Detergent",
+   "product_description": "Achieve outstanding laundry results with Surf Excel Matic Liquid Detergent, designed specifically for washing machines. This powerful liquid detergent penetrates deep into fabric fibers to remove tough stains and dirt, while being gentle on clothes. Suitable for both front load and top load machines, Surf Excel Matic Liquid Detergent ensures your laundry comes out clean, fresh, and vibrant. Experience the convenience and superior cleaning performance with every wash.",
+   "product_image": "images/product-images/surf-excel-matic-liquid-detergent-top-load-500ml-2-1635176252-3067469498.jpg",
+   "product_price": "205",
+   "product_offer": "5",
+   "product_status": "a",
+   "product_new_price": "194.75",
+   "product_stock": 0,
+   "Store": 1,
+   "Category": "Household & Cleaning Supplies"
+  }
+ },
+ {
+  "model": "store.product",
+  "pk": 28,
+  "fields": {
+   "product_name": "Harpic Toilet Cleaner",
+   "product_description": "Keep your toilet sparkling clean and hygienic with Harpic Toilet Cleaner. Its powerful formula eliminates tough stains, limescale, and germs, ensuring a thorough clean with every use. The thick liquid clings to the bowl for maximum coverage, leaving your toilet fresh and sanitary. Trusted for its superior cleaning power, Harpic Toilet Cleaner helps you maintain a spotless and germ-free bathroom. Experience the trusted effectiveness of Harpic for a pristine toilet.",
+   "product_image": "images/product-images/harpic-power-plus-toilet-cleaner-1007117848.jpg",
+   "product_price": "230",
+   "product_offer": "7",
+   "product_status": "a",
+   "product_new_price": "213.9",
+   "product_stock": 25,
+   "Store": 3,
+   "Category": "Household & Cleaning Supplies"
+  }
+ }
+]

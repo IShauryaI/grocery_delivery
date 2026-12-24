@@ -27,7 +27,7 @@ class Store(models.Model):
     store_name = models.CharField(max_length=80)
     store_email = models.EmailField()
     store_mobile = models.CharField(max_length=20)
-    store_password = models.CharField(max_length=50)
+    store_password = models.CharField(max_length=128)  # Always a hash
     store_otp = models.CharField(max_length=20, null=True)
     store_image = models.FileField(upload_to='images/store-images/', null=True)
     store_address = models.TextField()
@@ -35,7 +35,7 @@ class Store(models.Model):
     store_rating = models.FloatField(default=-1.0)
     City = models.ForeignKey(to=City, on_delete=models.CASCADE)
 
-    objects = models.Manager
+    objects = models.Manager()
 
     def storeImage(self):
         return format_html('<img src="/static/media/%s" width="150" />' % self.store_image)
@@ -57,7 +57,7 @@ class Category(models.Model):
     category_description = models.TextField()
     category_image = models.FileField(upload_to='images/category-images/', null=True)
 
-    objects = models.Manager
+    objects = models.Manager()
 
     def categoryImage(self):
         return format_html('<img src="/static/media/%s" width="150" />' % self.category_image)
@@ -87,9 +87,10 @@ class Product(models.Model):
     product_price = models.CharField(max_length=80)
     product_offer = models.CharField(max_length=80)
     product_new_price = models.CharField(max_length=80)
+    product_stock = models.PositiveIntegerField(default=0)
     product_status = models.CharField(max_length=1, choices=productStatus, default='p')
 
-    objects = models.Manager
+    objects = models.Manager()
 
     def productImage(self):
         return format_html('<img src="/static/media/%s" width="150" />' % self.product_image)

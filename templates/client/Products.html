@@ -58,9 +58,10 @@
                             <p class="card-text text-muted"><s
                                     class="striped me-2">&#8377;{{ products.product_price }} </s><b
                                     class="">&#8377;{{ products.product_new_price }}</b></p>
-                            <button type="button" onclick="addToCart({{ products.id }})" class="btn btn-success px-3 btn-sm rounded-pill me-2 ">
+                            <button type="button" {% if not products.product_stock %}disabled{% endif %} onclick="addToCart({{ products.id }})" class="btn btn-success px-3 btn-sm rounded-pill me-2 ">
                                 <span><i class="bi bi-plus"></i></span>&nbsp;Add
                             </button>
+                            {% if not products.product_stock %}<span class="small text-danger">Out of stock</span>{% elif products.product_stock <= 5 %}<span class="small text-danger">Only {{ products.product_stock }} left</span>{% endif %}
                             <a class="btn btn-outline-success px-3 btn-sm rounded-pill"
                                href="/ShowProductDetails/{{ products.id }}">
                                 <span><i class="bi bi-info-circle"></i></span>&nbsp;Details
