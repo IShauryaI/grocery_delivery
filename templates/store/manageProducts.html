@@ -209,6 +209,12 @@
                                                    required="" id="product_offer">
                                         </div>
 
+                                        <div class="py-2">
+                                            How many are in stock
+                                            <input type="number" name="product_stock" class="form-control" min="0"
+                                                   data-rule-required="true" required="" id="product_stock">
+                                        </div>
+
                                         <div class="row">
                                             <div class="col-md-6 px-3">
                                                 <button type="reset"
@@ -234,6 +240,7 @@
     </div>
 
     <script>
+        let storeProducts = {}
         getproductsData()
 
 
@@ -244,6 +251,8 @@
         }
 
         function createCards(datas) {
+            storeProducts = Object.fromEntries(datas.map(data => [data.id, data]))
+            datas = datas.map(safeRow)
             var s = ""
 
             document.getElementById('product-area').innerHTML = s;
@@ -284,6 +293,7 @@
                     <div class="d-flex align-items-center gap-3 border-top pt-3 mt-3">
                 <span class="text-start">
                 <p class="mb-0 ">MRP - &#8377;${data.product_price} <span class="text-muted">after ${data.product_offer}% discount</span> </p>
+                <p class="mb-0 ${data.product_stock <= 5 ? 'text-danger' : ''}">In stock: ${data.product_stock}</p>
                 <p class="mb-0 lead text-success">Selling Price - <b>&#8377;${data.product_new_price}</b></p>
                 </span>
                         <div class="ms-auto text-end">
@@ -292,7 +302,7 @@
                             </button>
 
                             <button class="btn btn-sm btn-success text-uppercase p-3"
-                                                         type="button" onclick='OpenUpdateProductModel(${JSON.stringify(data)})'>Update Product
+                                                         type="button" onclick="OpenUpdateProductModel(storeProducts[${data.id}])">Update Product
                             </button>
                         </div>
                     </div>
@@ -314,7 +324,7 @@
             })
                 .then((willDelete) => {
                     if (willDelete) {
-                        fetch(`/store/DeleteProduct/${id}`).then(response => response.text()).then(data => {
+                        send(`/store/DeleteProduct/${id}`).then(response => response.text()).then(data => {
                             if (data === 'success') {
                                 getproductsData()
                                 swal({
@@ -370,7 +380,6 @@
         }
 
         function OpenUpdateProductModel(data){
-            console.log(data)
             $("#update-product-modal").modal("show");
             document.getElementById('product_id').value = data['id'];
             document.getElementById('product_id').type = 'hidden';
@@ -378,6 +387,7 @@
             document.getElementById('product_description').value = data['product_description'];
             document.getElementById('product_price').value = data['product_price'];
             document.getElementById('product_offer').value = data['product_offer'];
+            document.getElementById('product_stock').value = data['product_stock'];
             document.getElementById('Category').value = data['Category_id'];
             document.getElementById('update-form-product-image').style.display = "inline"
             document.getElementById('update-form-product-image').src = `/static/media/${data['product_image']}`

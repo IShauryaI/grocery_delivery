@@ -105,8 +105,9 @@
                                             <h6 class="fw-bold">&#8377;{{ product.product_new_price }}</h6>
                                         </div>
                                         <div class="-rounded-pill cart-quantity px-1 ms-auto mb-auto">
-                                            <button type="button" onclick="addToCart({{ product.id }})" class="btn btn-success"><i class="bi bi-plus"></i>Add
+                                            <button type="button" {% if not product.product_stock %}disabled{% endif %} onclick="addToCart({{ product.id }})" class="btn btn-success"><i class="bi bi-plus"></i>Add
                                             </button>
+                            {% if not product.product_stock %}<span class="small text-danger">Out of stock</span>{% elif product.product_stock <= 5 %}<span class="small text-danger">Only {{ product.product_stock }} left</span>{% endif %}
                                             <br>
                                             <a href="/ShowProductDetails/{{ product.id }}" class="btn btn-outline-success mt-2">Details</a>
                                         </div>
@@ -338,7 +339,7 @@
 
     <script>
 
-    activeLink(`{{ current|safe }}`)
+    activeLink(`{{ current|escapejs }}`)
      function activeLink(val){
          console.log(val)
 

@@ -30,6 +30,7 @@ urlpatterns = [
     path('DecreaseCartQuantity/<int:id>', DecreaseCartQuantity.as_view(), name='DecreaseCartQuantity'),
 
     path('CheckoutPage', CheckoutPage.as_view(), name='CheckoutPage'),
+    path('StartPayment', StartPayment.as_view(), name='StartPayment'),
     path('ConfirmOrder', ConfirmOrder.as_view(), name='ConfirmOrder'),
     path('orderSuccess', orderSuccess.as_view(), name='orderSuccess'),
 

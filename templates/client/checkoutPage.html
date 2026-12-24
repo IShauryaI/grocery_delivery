@@ -143,6 +143,7 @@
                                                 <i class="bi bi-check-circle-fill ms-auto"></i>
                                             </label>
 
+                                            {% if online_payment %}
                                             <input type="radio" class="btn-check" name="payment_mtd"
                                                    id="payment_mtd_onl"
                                                    value="online">
@@ -155,6 +156,7 @@
                                                     </span>
                                                 <i class="bi bi-check-circle-fill ms-auto"></i>
                                             </label>
+                                            {% endif %}
 
                                         </div>
 
@@ -178,35 +180,14 @@
 
 
         function executePayment() {
-            var amount = (document.getElementById('payable_amt').innerText)
-            
-            var paymentMtd
-            {# Code to get payment method #}
-            var mtd = document.getElementsByName('payment_mtd');
-            for (i = 0; i < mtd.length; i++) {
-                if (mtd[i].checked) {
-                    paymentMtd = mtd[i].value
-                }
-            }
-
-            var controls = document.getElementById('checkout-form').elements;
-            var formdata = new FormData;
-            for (var i = 0; i < controls.length; i++) {
-                if (controls[i].type == 'file') {
-                    formdata.append(controls[i].name, controls[i].files[0]);
-                } else {
-                    formdata.append(controls[i].name, controls[i].value);
-                }
-            }
-            formdata.append('amount', amount)
-
-            if (paymentMtd === 'online') {
-
-                payment(amount, `{{ request.session.client_info.mobile }}`, `{{ request.session.client_info.email }}`, formdata)
+            const method = document.querySelector('input[name="payment_mtd"]:checked').value
+            const formdata = new FormData()
+            formdata.append('payment_mtd', method)
+            if (method === 'online') {
+                payOnline('{{ request.session.client_info.mobile|escapejs }}', '{{ request.session.client_info.email|escapejs }}', formdata)
             } else {
-                sendCartData(formdata)
+                confirmOrder(formdata)
             }
-
         }
 
     </script>

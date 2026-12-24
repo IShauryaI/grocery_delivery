@@ -160,11 +160,10 @@
     <script>
         function changeDelivryStatus(id){
             var currStatus = document.getElementById(`order_delivery_status_${id}`).value
-            console.log(currStatus)
             var formdata = new FormData;
             formdata.append('order_delivery_status', currStatus);
             formdata.append('order_id', id);
-            fetch('/store/deliverProduct', {method:'POST', body:formdata}).then(res => res.text()).then(data => {
+            send('/store/deliverProduct', formdata).then(res => res.text()).then(data => {
                 if(data === 'success'){
                     window.location.reload()
                 }else{
